@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.courseMaterialsRoutes = void 0;
+const express_1 = require("express");
+const courseMaterials_controller_1 = require("../controllers/courseMaterials.controller");
+const auth_1 = require("../middleware/auth");
+exports.courseMaterialsRoutes = (0, express_1.Router)();
+exports.courseMaterialsRoutes.get('/courses/:id/materials', courseMaterials_controller_1.getPublicCourseMaterials);
+exports.courseMaterialsRoutes.get('/admin/courses/:id/materials', auth_1.authMiddleware, courseMaterials_controller_1.getAdminCourseMaterials);
+exports.courseMaterialsRoutes.post('/admin/courses/:id/materials', auth_1.authMiddleware, courseMaterials_controller_1.createCourseMaterial);
+exports.courseMaterialsRoutes.put('/admin/course-materials/:materialId', auth_1.authMiddleware, courseMaterials_controller_1.updateCourseMaterial);
+exports.courseMaterialsRoutes.delete('/admin/course-materials/:materialId', auth_1.authMiddleware, courseMaterials_controller_1.deleteCourseMaterial);

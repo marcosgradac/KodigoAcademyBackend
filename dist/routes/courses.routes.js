@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.coursesRoutes = void 0;
+const express_1 = require("express");
+const courses_controller_1 = require("../controllers/courses.controller");
+const auth_1 = require("../middleware/auth");
+exports.coursesRoutes = (0, express_1.Router)();
+exports.coursesRoutes.get('/', courses_controller_1.getCourses);
+exports.coursesRoutes.get('/stats', auth_1.authMiddleware, courses_controller_1.getStats);
+exports.coursesRoutes.get('/:id/redirect', courses_controller_1.redirectToHotmart);
+exports.coursesRoutes.get('/slug/:slug', courses_controller_1.getCourseBySlug);
+exports.coursesRoutes.get('/:id', auth_1.authMiddleware, courses_controller_1.getCourseById);
+exports.coursesRoutes.post('/', auth_1.authMiddleware, courses_controller_1.createCourse);
+exports.coursesRoutes.put('/:id', auth_1.authMiddleware, courses_controller_1.updateCourse);
+exports.coursesRoutes.delete('/:id', auth_1.authMiddleware, courses_controller_1.deleteCourse);
